@@ -18,10 +18,13 @@ class TransactionAmountVO extends Number
     final public const string VALUE_MAX = '999999999.999999999';
 
     /** @var numeric-string */
+    #[\Override]
     protected string $valueMin = self::VALUE_MIN;
 
     /** @var numeric-string */
+    #[\Override]
     protected string $valueMax = self::VALUE_MAX;
+    #[\Override]
     protected int $maxDecimals = 9;
 
     public function __construct(Number $value)

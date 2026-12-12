@@ -15,6 +15,7 @@ use Xver\PhpAppCoreBundle\Exception\Domain\DomainViolationException;
  */
 class MoneyVO extends Number
 {
+    #[\Override]
     protected string $numberPropertyName = 'money';
 
     public function __construct(Number $value, private readonly Currency $currency)

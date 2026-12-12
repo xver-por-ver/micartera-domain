@@ -160,7 +160,7 @@ class MovementRepository extends EntityRepository implements MovementRepositoryI
 
         return new SummaryVO(
             $account,
-            $allTimeresult['firstDateTimeUtc'] ? \DateTime::createFromFormat(self::DATE_FORMAT, $allTimeresult['firstDateTimeUtc'], new \DateTimeZone('UTC')) : null,
+            $allTimeresult['firstDateTimeUtc'] ? (\DateTime::createFromFormat(self::DATE_FORMAT, $allTimeresult['firstDateTimeUtc'], new \DateTimeZone('UTC')) ?: null) : null,
             $summaryAllTimeDTO,
             $summaryDisplayedYearDTO
         );

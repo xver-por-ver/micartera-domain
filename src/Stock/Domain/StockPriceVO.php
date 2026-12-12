@@ -19,10 +19,14 @@ class StockPriceVO extends MoneyVO
     final public const string VALUE_MAX = '999999.9999';
 
     /** @var numeric-string */
+    #[\Override]
     protected string $valueMin = self::VALUE_MIN;
 
     /** @var numeric-string */
+    #[\Override]
     protected string $valueMax = self::VALUE_MAX;
+    #[\Override]
     protected int $maxDecimals = 4;
+    #[\Override]
     protected string $numberPropertyName = 'stock';
 }

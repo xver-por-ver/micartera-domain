@@ -5987,16 +5987,16 @@
         },
         {
             "name": "xver/php-app-core",
-            "version": "2.0.9",
+            "version": "2.0.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xver-por-ver/php-app-core.git",
-                "reference": "a7ac451ff0a24516653c75390aa8a1dcb551ba33"
+                "reference": "ec9e50f15bcf1202d36fe16a09de8719cf9d5441"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xver-por-ver/php-app-core/zipball/a7ac451ff0a24516653c75390aa8a1dcb551ba33",
-                "reference": "a7ac451ff0a24516653c75390aa8a1dcb551ba33",
+                "url": "https://api.github.com/repos/xver-por-ver/php-app-core/zipball/ec9e50f15bcf1202d36fe16a09de8719cf9d5441",
+                "reference": "ec9e50f15bcf1202d36fe16a09de8719cf9d5441",
                 "shasum": ""
             },
             "require": {
@@ -6025,26 +6025,27 @@
             "description": "Provides a PHP skeleton for developing new apps",
             "support": {
                 "issues": "https://github.com/xver-por-ver/php-app-core/issues",
-                "source": "https://github.com/xver-por-ver/php-app-core/tree/2.0.9"
+                "source": "https://github.com/xver-por-ver/php-app-core/tree/2.0.10"
             },
-            "time": "2026-12-11T23:08:48+00:00",
-            "published-time": "2026-12-11T23:09:47+00:00"
+            "time": "2026-12-12T17:50:59+00:00",
+            "published-time": "2026-12-12T17:52:46+00:00"
         },
         {
             "name": "xver/php-auth-core",
-            "version": "3.0.6",
+            "version": "3.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xver-por-ver/php-auth-core.git",
-                "reference": "579f4dd1468fd7aa28482ddcd40bd2cb56083eb9"
+                "reference": "f07810edd437f3f437f9fec20ce5e3064db03a2d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xver-por-ver/php-auth-core/zipball/579f4dd1468fd7aa28482ddcd40bd2cb56083eb9",
-                "reference": "579f4dd1468fd7aa28482ddcd40bd2cb56083eb9",
+                "url": "https://api.github.com/repos/xver-por-ver/php-auth-core/zipball/f07810edd437f3f437f9fec20ce5e3064db03a2d",
+                "reference": "f07810edd437f3f437f9fec20ce5e3064db03a2d",
                 "shasum": ""
             },
             "require": {
+                "ext-filter": "*",
                 "php": "^8.5",
                 "symfony/form": "^8.1",
                 "symfony/routing": "^8.2",
@@ -6062,7 +6063,7 @@
                 "symfony/http-kernel": "^8.1",
                 "symfony/runtime": "^8.1",
                 "symfony/yaml": "^8.1",
-                "vimeo/psalm": "^6.10"
+                "vimeo/psalm": "^7.36"
             },
             "type": "symfony-bundle",
             "autoload": {
@@ -6077,10 +6078,10 @@
             "description": "Provides Authentication",
             "support": {
                 "issues": "https://github.com/xver-por-ver/php-auth-core/issues",
-                "source": "https://github.com/xver-por-ver/php-auth-core/tree/3.0.6"
+                "source": "https://github.com/xver-por-ver/php-auth-core/tree/3.0.7"
             },
-            "time": "2026-12-12T00:06:47+00:00",
-            "published-time": "2026-12-12T01:08:39+00:00"
+            "time": "2026-12-12T18:04:37+00:00",
+            "published-time": "2026-12-12T18:05:28+00:00"
         }
     ],
     "packages-dev": [
@@ -10669,16 +10670,16 @@
         },
         {
             "name": "vimeo/psalm",
-            "version": "7.36.0",
+            "version": "7.37.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vimeo/psalm.git",
-                "reference": "8988542c167193efdf0ddfa86e0a4db249907c52"
+                "reference": "20400b2bfdfab20a164faa9c6d1a513786d530b9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vimeo/psalm/zipball/8988542c167193efdf0ddfa86e0a4db249907c52",
-                "reference": "8988542c167193efdf0ddfa86e0a4db249907c52",
+                "url": "https://api.github.com/repos/vimeo/psalm/zipball/20400b2bfdfab20a164faa9c6d1a513786d530b9",
+                "reference": "20400b2bfdfab20a164faa9c6d1a513786d530b9",
                 "shasum": ""
             },
             "require": {
@@ -10801,8 +10802,8 @@
                 "issues": "https://github.com/vimeo/psalm/issues",
                 "source": "https://github.com/vimeo/psalm"
             },
-            "time": "2026-12-10T22:58:00+00:00",
-            "published-time": "2026-12-11T00:51:36+00:00"
+            "time": "2026-12-11T22:43:42+00:00",
+            "published-time": "2026-12-12T00:51:46+00:00"
         },
         {
             "name": "webmozart/assert",

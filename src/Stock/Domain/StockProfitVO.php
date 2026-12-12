@@ -13,10 +13,14 @@ use Xver\MiCartera\Domain\Money\Domain\MoneyVO;
 class StockProfitVO extends MoneyVO
 {
     /** @var numeric-string */
+    #[\Override]
     protected string $valueMin = '-9999999999999.9999';
 
     /** @var numeric-string */
+    #[\Override]
     protected string $valueMax = '9999999999999.9999';
+    #[\Override]
     protected int $maxDecimals = 4;
+    #[\Override]
     protected string $numberPropertyName = 'stockprofit';
 }

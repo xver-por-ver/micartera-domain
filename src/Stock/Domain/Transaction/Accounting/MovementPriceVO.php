@@ -13,7 +13,10 @@ use Xver\MiCartera\Domain\Money\Domain\MoneyVO;
 class MovementPriceVO extends MoneyVO
 {
     /** @var numeric-string */
+    #[\Override]
     protected string $valueMin = '0';
+    #[\Override]
     protected int $maxDecimals = 4;
+    #[\Override]
     protected string $numberPropertyName = 'movement';
 }

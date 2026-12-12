@@ -24,6 +24,7 @@ class Account extends BaseAccount
     public function __construct(
         private readonly AccountPersistenceInterface $accountPersistence,
         string $email,
+        #[\Override]
         protected string $password,
         private readonly Currency $currency,
         \DateTimeZone $timezone,

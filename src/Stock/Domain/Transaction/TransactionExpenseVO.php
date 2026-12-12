@@ -14,7 +14,9 @@ use Xver\MiCartera\Domain\Number\Domain\Number;
 class TransactionExpenseVO extends MoneyVO
 {
     /** @var numeric-string */
+    #[\Override]
     protected string $valueMin = '0';
+    #[\Override]
     protected string $numberPropertyName = 'expense';
 
     public function __construct(Number $value, Currency $currency)

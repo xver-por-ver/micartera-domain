@@ -34,7 +34,7 @@ class AccountRepository extends EntityRepository implements AccountRepositoryInt
         $query = $qb->getQuery();
 
         /** @var ?Account */
-        return $query->getOneOrNullResult($query::HYDRATE_OBJECT);
+        return $query->getOneOrNullResult();
     }
 
     /**

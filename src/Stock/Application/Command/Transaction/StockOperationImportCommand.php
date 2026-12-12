@@ -42,8 +42,7 @@ class StockOperationImportCommand
         try {
             $type = $line[1];
             $this->validTransactionType($type);
-            $dateTime = \DateTime::createFromFormat('Y-m-d H:i:s', $line[0], $account->getTimeZone());
-            $this->validDateTime($dateTime);
+            $dateTime = $this->validDateTime(\DateTime::createFromFormat('Y-m-d H:i:s', $line[0], $account->getTimeZone()));
             if ('UTC' !== $account->getTimeZone()->getName()) {
                 $dateTime->setTimezone(new \DateTimeZone('UTC'));
             }
@@ -96,7 +95,7 @@ class StockOperationImportCommand
         }
     }
 
-    private function validDateTime(\DateTime|false $dateTime): void
+    private function validDateTime(\DateTime|false $dateTime): \DateTime
     {
         if (false === $dateTime) {
             throw new DomainViolationException(
@@ -108,5 +107,7 @@ class StockOperationImportCommand
                 'transaction.datetimeutc'
             );
         }
+
+        return $dateTime;
     }
 }

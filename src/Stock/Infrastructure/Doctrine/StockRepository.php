@@ -47,24 +47,48 @@ class StockRepository extends EntityRepository implements StockRepositoryInterfa
         ?int $limit = null,
         int $offset = 0,
         string $sortField = 'code',
-        string $sortDir = 'ASC'
+        string $sortDir = 'ASC',
+        string $code = '',
+        string $name = ''
     ): StockCollection {
-        return new StockCollection(
-            $this->findBy(
-                ['currency' => $currency->getIso3()],
-                [$sortField => $sortDir],
-                $limit,
-                $offset
-            )
-        );
+        $query = $this->createQueryBuilder('stock')
+            ->andWhere('stock.currency = :currency')
+            ->setParameter('currency', $currency->getIso3())
+            ->orderBy('stock.' . $sortField, $sortDir);
+
+        if ('' !== $code) {
+            $query->andWhere('LOWER(stock.code) LIKE LOWER(:code)')->setParameter('code', '%' . $code . '%');
+        }
+        if ('' !== $name) {
+            $query->andWhere('LOWER(stock.name) LIKE LOWER(:name)')->setParameter('name', '%' . $name . '%');
+        }
+        if (null !== $limit) {
+            $query->setMaxResults($limit)->setFirstResult($offset);
+        }
+
+        /** @var list<Stock> $stocks */
+        $stocks = $query->getQuery()->getResult();
+
+        return new StockCollection($stocks);
     }
 
     #[\Override]
     public function countByCurrency(
         Currency $currency,
+        string $code = '',
+        string $name = ''
     ): int {
-        $criteria = ['currency' => $currency->getIso3()];
+        $query = $this->createQueryBuilder('stock')
+            ->select('COUNT(stock.code)')
+            ->andWhere('stock.currency = :currency')
+            ->setParameter('currency', $currency->getIso3());
+        if ('' !== $code) {
+            $query->andWhere('LOWER(stock.code) LIKE LOWER(:code)')->setParameter('code', '%' . $code . '%');
+        }
+        if ('' !== $name) {
+            $query->andWhere('LOWER(stock.name) LIKE LOWER(:name)')->setParameter('name', '%' . $name . '%');
+        }
 
-        return $this->count($criteria);
+        return (int) $query->getQuery()->getSingleScalarResult();
     }
 }

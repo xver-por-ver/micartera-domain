@@ -27,7 +27,9 @@ final class StockQuery
         int $limit = 0,
         int $page = 0,
         string $sortField = 'code',
-        string $sortDir = 'ASC'
+        string $sortDir = 'ASC',
+        string $code = '',
+        string $name = ''
     ): EntityCollectionQueryResponse {
         $repoStock = $this->stockPersistence->getRepository();
         $currency = $this->accountPersistence->getRepository()->findByIdentifierOrThrowException($accountIdentifier)->getCurrency();
@@ -40,11 +42,13 @@ final class StockQuery
                     $limit ? $limit + 1 : null,
                     $limit ? $page * $limit : 0,
                     $sortField,
-                    $sortDir
+                    $sortDir,
+                    $code,
+                    $name
                 ),
             $limit,
             $page,
-            $repoStock->countByCurrency($currency)
+            $repoStock->countByCurrency($currency, $code, $name)
         );
     }
 

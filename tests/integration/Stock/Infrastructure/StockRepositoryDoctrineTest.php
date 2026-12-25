@@ -174,6 +174,14 @@ class StockRepositoryDoctrineTest extends IntegrationTestCase
         foreach ($stocks as $key => $stock) {
             $this->assertTrue($stock->sameId($expected[$ordering[$key]]));
         }
+
+        $stocks = $this->stockPersistence->getRepository()->findByCurrency($this->currencyDollar, code: 'EFG');
+        $this->assertCount(1, $stocks);
+        $this->assertSame('EFGH', $stocks->first()->getId());
+
+        $stocks = $this->stockPersistence->getRepository()->findByCurrency($this->currencyDollar, name: 'IJKL Name');
+        $this->assertCount(1, $stocks);
+        $this->assertSame('IJKL', $stocks->first()->getId());
     }
 
     public function testCountByCurrency(): void
@@ -187,6 +195,8 @@ class StockRepositoryDoctrineTest extends IntegrationTestCase
         $amount = count($expected);
         $amountDb = $this->stockPersistence->getRepository()->countByCurrency($this->currencyDollar);
         $this->assertSame($amount, $amountDb);
+        $this->assertSame(1, $this->stockPersistence->getRepository()->countByCurrency($this->currencyDollar, code: 'EFG'));
+        $this->assertSame(1, $this->stockPersistence->getRepository()->countByCurrency($this->currencyDollar, name: 'IJKL Name'));
     }
 
     public function testRemovingStockHavingTransactionsThrowsException(): void

@@ -19,11 +19,15 @@ interface StockRepositoryInterface extends EntityRepositoryInterface
         ?int $limit = null,
         int $offset = 0,
         string $sortField = 'code',
-        string $sortDir = 'ASC'
+        string $sortDir = 'ASC',
+        string $code = '',
+        string $name = ''
     ): StockCollection;
 
     public function countByCurrency(
-        Currency $currency
+        Currency $currency,
+        string $code = '',
+        string $name = ''
     ): int;
 
     public function findByIdOrThrowException(string $id): Stock;

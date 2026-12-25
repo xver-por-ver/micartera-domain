@@ -23,6 +23,7 @@ abstract class EntityPersistence implements EntityPersistenceInterface
     /**
      * @param T $entity
      */
+    /** @return EntityPersistence<T> */
     #[\Override]
     public function persist(EntityInterface $entity): self
     {
@@ -35,6 +36,7 @@ abstract class EntityPersistence implements EntityPersistenceInterface
     /**
      * @param T $entity
      */
+    /** @return EntityPersistence<T> */
     #[\Override]
     public function remove(EntityInterface $entity): self
     {
@@ -44,6 +46,7 @@ abstract class EntityPersistence implements EntityPersistenceInterface
         return $this;
     }
 
+    /** @return EntityPersistence<T> */
     #[\Override]
     public function flush(): self
     {
@@ -52,6 +55,7 @@ abstract class EntityPersistence implements EntityPersistenceInterface
         return $this;
     }
 
+    /** @return EntityPersistence<T> */
     #[\Override]
     public function beginTransaction(): self
     {
@@ -60,6 +64,7 @@ abstract class EntityPersistence implements EntityPersistenceInterface
         return $this;
     }
 
+    /** @return EntityPersistence<T> */
     #[\Override]
     public function commit(): self
     {
@@ -68,6 +73,7 @@ abstract class EntityPersistence implements EntityPersistenceInterface
         return $this;
     }
 
+    /** @return EntityPersistence<T> */
     #[\Override]
     public function rollBack(): self
     {

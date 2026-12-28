@@ -11,6 +11,12 @@
       "description": "Allow Composer to update root dependencies",
       "matchManagers": ["composer"],
       "postUpdateOptions": ["composerWithAll"]
+    },
+    {
+      "description": "MySQL - restrict updates to 9.7 LTS",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["mysql"],
+      "allowedVersions": "/^9\\.7\\.\\d+$/"
     }
   ],
   "separateMinorPatch": true

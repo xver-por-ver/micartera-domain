@@ -10,14 +10,30 @@ permissions:
   contents: read
 
 jobs:
+  load-versions:
+    name: Load runtime versions
+    runs-on: ubuntu-latest
+    outputs:
+      release_mysql: ${{ steps.set-outputs.outputs.release_mysql }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Read versions.env
+        id: set-outputs
+        run: |
+          release_mysql=$(grep -E '^RELEASE_MYSQL=' versions.env | cut -d'=' -f2- | tr -d '\r')
+          echo "release_mysql=$release_mysql" >> "$GITHUB_OUTPUT"
+
   build:
     name: Install, Build, Test and Analyze
+    needs: load-versions
 
     runs-on: ubuntu-latest
 
     services:
       mysql:
-        image: mysql:8.4.13
+        image: mysql:${{ needs.load-versions.outputs.release_mysql }}
         env:
           MYSQL_ALLOW_EMPTY_PASSWORD: false
           MYSQL_ROOT_PASSWORD: password
@@ -27,15 +43,16 @@ jobs:
           - 3306:3306/tcp
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
     
-    strategy:
-      fail-fast: false
-    
     env:
+      RELEASE_MYSQL: ${{ needs.load-versions.outputs.release_mysql }}
       APP_ENV: test
       APP_SECRET: kv95njkb5t90v89jtrbjh3bvdv
-      DATABASE_URL: mysql://root:password@127.0.0.1:3306/micartera?serverVersion=8.4
+      DATABASE_URL: mysql://root:password@127.0.0.1:3306/micartera?serverVersion=${{ needs.load-versions.outputs.release_mysql }}
       TRUSTED_PROXIES:
       SYMFONY_DEPRECATIONS_HELPER: disabled=1
+
+    strategy:
+      fail-fast: false
 
     steps:
     - name: Checkout code

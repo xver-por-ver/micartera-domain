@@ -6032,16 +6032,16 @@
         },
         {
             "name": "xver/php-auth-core",
-            "version": "3.0.10",
+            "version": "3.0.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xver-por-ver/php-auth-core.git",
-                "reference": "90ff8fc0c0595f75533f8be107cbba65e6d6395a"
+                "reference": "09312790d5d5ae0fbaa674cb548073fc2d0dfd2e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xver-por-ver/php-auth-core/zipball/90ff8fc0c0595f75533f8be107cbba65e6d6395a",
-                "reference": "90ff8fc0c0595f75533f8be107cbba65e6d6395a",
+                "url": "https://api.github.com/repos/xver-por-ver/php-auth-core/zipball/09312790d5d5ae0fbaa674cb548073fc2d0dfd2e",
+                "reference": "09312790d5d5ae0fbaa674cb548073fc2d0dfd2e",
                 "shasum": ""
             },
             "require": {
@@ -6078,10 +6078,10 @@
             "description": "Provides Authentication",
             "support": {
                 "issues": "https://github.com/xver-por-ver/php-auth-core/issues",
-                "source": "https://github.com/xver-por-ver/php-auth-core/tree/3.0.10"
+                "source": "https://github.com/xver-por-ver/php-auth-core/tree/3.0.11"
             },
-            "time": "2026-12-28T12:54:10+00:00",
-            "published-time": "2026-12-28T12:56:03+00:00"
+            "time": "2026-12-31T15:56:34+00:00",
+            "published-time": "2026-12-31T15:56:55+00:00"
         }
     ],
     "packages-dev": [

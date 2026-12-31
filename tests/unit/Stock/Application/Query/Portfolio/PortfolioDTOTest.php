@@ -99,8 +99,7 @@ class PortfolioDTOTest extends TestCase
         $this->assertSame($account, $portfolio->getAccount());
         $this->assertSame($outstandingPositionsCollection, $portfolio->getCollection());
         $this->assertSame($summary, $portfolio->getSummary());
-        $this->expectException(DomainViolationException::class);
-        $this->expectExceptionMessage('collectionInvalidOffsetPosition');
+        $this->expectException(\OutOfBoundsException::class);
         $this->assertNull($portfolio->getPositionAcquisitionExpenses(0));
     }
 

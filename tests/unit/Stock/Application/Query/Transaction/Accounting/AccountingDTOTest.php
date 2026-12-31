@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\unit\Stock\Application\Query\Transaction\Accounting;
 
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
@@ -58,7 +57,7 @@ class AccountingDTOTest extends TestCase
 
         $accountingMovementsCollection = $this->createStub(MovementCollection::class);
         $accountingMovementsCollection->method('offsetExists')->willReturn(true);
-        $accountingMovementsCollection->method('offsetGet')->willReturn($this->createStub(Movement::class));
+        $accountingMovementsCollection->method('offsetGetOrThrow')->willReturn($this->createStub(Movement::class));
 
         $summary = $this->createStub(SummaryVO::class);
         $accountingDTO = new AccountingDTO(
@@ -144,61 +143,7 @@ class AccountingDTOTest extends TestCase
             (int) new \DateTime('now')->format('Y'),
             $summaryVO
         );
-        $this->expectException(DomainViolationException::class);
-        $this->expectExceptionMessage('collectionInvalidOffsetPosition');
+        $this->expectException(\OutOfBoundsException::class);
         $accountingDTO->getMovementAcquisitionPrice(1);
     }
-
-    // #[DataProvider('getMovementProfitPercentageProvider')]
-    // public function testGetMovementProfitPercentageReturnsExpectedNumber(): void
-    // {
-    //     $acquisitionPrice = $this->createStub(StockPriceVO::class);
-    //     $liquidationPrice = $this->createStub(StockPriceVO::class);
-    //     $acquisitionExpense = $this->createStub(MoneyVO::class);
-    //     $liquidationExpense = $this->createStub(MoneyVO::class);
-
-    //     $moneyAcquisition = $this->createStub(MoneyVO::class);
-    //     $moneyLiquidation = $this->createStub(MoneyVO::class);
-
-    //     $acquisitionPrice->method('toMoney')->willReturn($moneyAcquisition);
-    //     $liquidationPrice->method('toMoney')->willReturn($moneyLiquidation);
-
-    //     $moneyAcquisition->method('add')->willReturn($moneyAcquisition);
-    //     $moneyAcquisition->method('add')->with($this->anything())->willReturn($moneyAcquisition);
-    //     $moneyAcquisition->method('subtract')->with($moneyAcquisition)->willReturn($moneyAcquisition);
-    //     $moneyAcquisition->method('getMaxDecimals')->willReturn(2);
-
-    //     $moneyLiquidation->method('subtract')->willReturn($moneyAcquisition);
-    //     $moneyLiquidation->method('getMaxDecimals')->willReturn(2);
-
-    //     $movement = $this->createStub(Movement::class);
-    //     $movement->method('getAcquisitionPrice')->willReturn($acquisitionPrice);
-    //     $movement->method('getLiquidationPrice')->willReturn($liquidationPrice);
-    //     $movement->method('getAcquisitionExpenses')->willReturn($acquisitionExpense);
-    //     $movement->method('getLiquidationExpenses')->willReturn($liquidationExpense);
-
-    //     $movements = $this->createStub(MovementCollection::class);
-    //     $movements->method('offsetGet')->with(0)->willReturn($movement);
-
-    //     $summary = $this->createStub(SummaryVO::class);
-
-    //     $accountingDTO = new AccountingDTO(
-    //         $this->account,
-    //         $movements,
-    //         (int) (new \DateTime('now'))->format('Y'),
-    //         $summary
-    //     );
-
-    //     $result = $accountingDTO->getMovementProfitPercentage(0);
-    //     $this->assertInstanceOf(Number::class, $result);
-    // }
-
-    // public static function getMovementProfitPercentageProvider(): array
-    // {
-    //     return [
-    //         ['0', new Movement(
-
-    //         )],
-    //     ];
-    // }
 }

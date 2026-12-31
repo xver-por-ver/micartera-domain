@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Xver\MiCartera\Domain\Stock\Application\Query\Transaction\Accounting;
 
-use Symfony\Component\Translation\TranslatableMessage;
 use Xver\MiCartera\Domain\Account\Domain\Account;
 use Xver\MiCartera\Domain\Money\Domain\MoneyVO;
 use Xver\MiCartera\Domain\Number\Domain\Number;
@@ -18,17 +17,12 @@ use Xver\MiCartera\Domain\Stock\Domain\Transaction\Accounting\MovementPriceVO;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\Accounting\SummaryVO;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionExpenseVO;
 use Xver\PhpAppCoreBundle\Entity\Application\Query\EntityCollectionQueryResponse;
-use Xver\PhpAppCoreBundle\Exception\Domain\DomainViolationException;
 
 /**
  * @template-extends EntityCollectionQueryResponse<Movement>
  */
 final class AccountingDTO extends EntityCollectionQueryResponse
 {
-    /** @psalm-suppress PropertyNotSetInConstructor */
-    private Movement $movement;
-    private ?int $offset = null;
-
     public function __construct(
         private readonly Account $account,
         MovementCollection $accountingMovementsCollection,
@@ -108,30 +102,22 @@ final class AccountingDTO extends EntityCollectionQueryResponse
 
     public function getMovementAcquisitionPrice(int $offset): MovementPriceVO
     {
-        $this->setCollectionKey($offset);
-
-        return $this->movement->getAcquisitionPrice();
+        return $this->getCollection()->offsetGetOrThrow($offset)->getAcquisitionPrice();
     }
 
     public function getMovementLiquidationPrice(int $offset): MovementPriceVO
     {
-        $this->setCollectionKey($offset);
-
-        return $this->movement->getLiquidationPrice();
+        return $this->getCollection()->offsetGetOrThrow($offset)->getLiquidationPrice();
     }
 
     public function getMovementAcquisitionExpense(int $offset): TransactionExpenseVO
     {
-        $this->setCollectionKey($offset);
-
-        return $this->movement->getAcquisitionExpenses();
+        return $this->getCollection()->offsetGetOrThrow($offset)->getAcquisitionExpenses();
     }
 
     public function getMovementLiquidationExpense(int $offset): TransactionExpenseVO
     {
-        $this->setCollectionKey($offset);
-
-        return $this->movement->getLiquidationExpenses();
+        return $this->getCollection()->offsetGetOrThrow($offset)->getLiquidationExpenses();
     }
 
     public function getMovementProfitPrice(int $offset): MoneyVO
@@ -198,23 +184,5 @@ final class AccountingDTO extends EntityCollectionQueryResponse
             ),
             $this->getAccount()->getCurrency()
         );
-    }
-
-    private function setCollectionKey(int $offset): void
-    {
-        if ($this->offset !== $offset) {
-            $movement = $this->getCollection()->offsetGet($offset);
-            if (is_null($movement)) {
-                throw new DomainViolationException(
-                    new TranslatableMessage(
-                        'collectionInvalidOffsetPosition',
-                        [],
-                        'MiCarteraDomain'
-                    )
-                );
-            }
-            $this->movement = $movement;
-            $this->offset = $offset;
-        }
     }
 }

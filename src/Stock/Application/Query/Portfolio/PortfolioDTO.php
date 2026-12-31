@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Xver\MiCartera\Domain\Stock\Application\Query\Portfolio;
 
-use Symfony\Component\Translation\TranslatableMessage;
 use Xver\MiCartera\Domain\Account\Domain\Account;
 use Xver\MiCartera\Domain\Money\Domain\MoneyVO;
 use Xver\MiCartera\Domain\Number\Domain\Number;
@@ -15,17 +14,14 @@ use Xver\MiCartera\Domain\Stock\Domain\StockProfitVO;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\Accounting\MovementPriceVO;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\Acquisition;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\AcquisitionCollection;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionAmountActionableVO;
 use Xver\PhpAppCoreBundle\Entity\Application\Query\EntityCollectionQueryResponse;
-use Xver\PhpAppCoreBundle\Exception\Domain\DomainViolationException;
 
 /**
  * @template-extends EntityCollectionQueryResponse<Acquisition>
  */
 final class PortfolioDTO extends EntityCollectionQueryResponse
 {
-    /** @psalm-suppress PropertyNotSetInConstructor */
-    private Acquisition $position;
-    private ?int $offset = null;
     private NumberOperation $numberOperation;
 
     public function __construct(
@@ -51,24 +47,26 @@ final class PortfolioDTO extends EntityCollectionQueryResponse
 
     public function getPositionAcquisitionPrice(int $offset): StockProfitVO
     {
-        $this->setCollectionKey($offset);
-
-        return $this->calculateTotalPrice($this->position->getPrice());
+        return $this->calculateTotalPrice(
+            $this->getCollection()->offsetGetOrThrow($offset)->getPrice(),
+            $this->getCollection()->offsetGetOrThrow($offset)->getAmountActionable()
+        );
     }
 
     public function getPositionMarketPrice(int $offset): StockProfitVO
     {
-        $this->setCollectionKey($offset);
-
-        return $this->calculateTotalPrice($this->position->getStock()->getPrice());
+        return $this->calculateTotalPrice(
+            $this->getCollection()->offsetGetOrThrow($offset)->getStock()->getPrice(),
+            $this->getCollection()->offsetGetOrThrow($offset)->getAmountActionable()
+        );
     }
 
-    private function calculateTotalPrice(StockPriceVO $stockPrice): StockProfitVO
+    private function calculateTotalPrice(StockPriceVO $stockPrice, TransactionAmountActionableVO $amount): StockProfitVO
     {
         $totalPrice = $this->numberOperation->multiply(
             $stockPrice->getMaxDecimals(),
             $stockPrice,
-            $this->position->getAmountActionable(),
+            $amount,
             \RoundingMode::AwayFromZero
         );
 
@@ -80,9 +78,7 @@ final class PortfolioDTO extends EntityCollectionQueryResponse
 
     public function getPositionAcquisitionExpenses(int $offset): MoneyVO
     {
-        $this->setCollectionKey($offset);
-
-        return $this->position->getExpensesUnaccountedFor();
+        return $this->getCollection()->offsetGetOrThrow($offset)->getExpensesUnaccountedFor();
     }
 
     public function getPositionProfitPrice(int $offset): StockProfitVO
@@ -138,26 +134,5 @@ final class PortfolioDTO extends EntityCollectionQueryResponse
             ),
             $this->getAccount()->getCurrency()
         );
-    }
-
-    /**
-     * @throws DomainViolationException
-     */
-    private function setCollectionKey(int $offset): void
-    {
-        if ($this->offset !== $offset) {
-            $position = $this->getCollection()->offsetGet($offset);
-            if (is_null($position)) {
-                throw new DomainViolationException(
-                    new TranslatableMessage(
-                        'collectionInvalidOffsetPosition',
-                        [],
-                        'MiCarteraDomain'
-                    )
-                );
-            }
-            $this->position = $position;
-            $this->offset = $offset;
-        }
     }
 }

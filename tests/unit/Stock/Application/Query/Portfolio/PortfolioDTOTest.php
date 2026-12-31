@@ -60,7 +60,7 @@ class PortfolioDTOTest extends TestCase
         $acquisition->method('getExpensesUnaccountedFor')->willReturn($expensesUnaccountedFor);
 
         $outstandingPositionsCollection = $this->createStub(AcquisitionCollection::class);
-        $outstandingPositionsCollection->method('offsetGet')->willReturn(
+        $outstandingPositionsCollection->method('offsetGetOrThrow')->willReturn(
             $acquisition
         );
 
@@ -141,7 +141,7 @@ class PortfolioDTOTest extends TestCase
         $acquisition->method('getExpensesUnaccountedFor')->willReturn($expensesUnaccountedFor);
 
         $collection = $this->createStub(AcquisitionCollection::class);
-        $collection->method('offsetGet')->willReturn($acquisition);
+        $collection->method('offsetGetOrThrow')->willReturn($acquisition);
 
         $summary = $this->createStub(SummaryVO::class);
 

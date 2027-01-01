@@ -134,7 +134,7 @@ class MovementRepositoryDoctrineTest extends IntegrationTestCase
     public function testFindByAccountAndYear(): void
     {
         self::$loadFixtures = true;
-        $lastYear = (int) new \DateTime('last year', new \DateTimeZone('UTC'))->format('Y');
+        $lastYear = (int) new \DateTime('2 years ago', new \DateTimeZone('UTC'))->format('Y');
         $movementCollection = $this->movementPersistence->getRepository()->findByAccountAndYear($this->account, $lastYear);
         $this->assertInstanceOf(MovementCollection::class, $movementCollection);
         $this->assertSame(0, $movementCollection->count());

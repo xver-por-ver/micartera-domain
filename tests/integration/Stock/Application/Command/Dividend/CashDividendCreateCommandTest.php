@@ -322,7 +322,7 @@ class CashDividendCreateCommandTest extends IntegrationTestCase
 
     private function dateAtSecond(int $second): \DateTime
     {
-        $date = new \DateTime('first day of january', new \DateTimeZone('UTC'));
+        $date = new \DateTime('first day of previous month', new \DateTimeZone('UTC'));
         $date->modify(sprintf('+%d seconds', $second));
 
         return $date;

@@ -31,6 +31,7 @@ use Xver\MiCartera\Domain\Stock\Domain\Transaction\Acquisition;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\AcquisitionCollection;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\Criteria\FiFoCriteria;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\Liquidation;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\LiquidationCollection;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionAbstract;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionAmountActionableVO;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionAmountVO;
@@ -69,6 +70,7 @@ use Xver\PhpAppCoreBundle\Entity\Domain\EntityNotFoundException;
 #[UsesClass(AcquisitionCollection::class)]
 #[UsesClass(FiFoCriteria::class)]
 #[UsesClass(Liquidation::class)]
+#[UsesClass(LiquidationCollection::class)]
 #[UsesClass(AcquisitionPersistence::class)]
 #[UsesClass(LiquidationPersistence::class)]
 #[UsesClass(MovementPersistence::class)]
@@ -107,7 +109,6 @@ class MovementRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testFindByIdOrThowException(): void
     {
-        self::$loadFixtures = true;
         $acquisition = new Acquisition($this->acquisitionPersistence, $this->liquidationPersistence, $this->movementPersistence, $this->stock, $this->stock->getPrice(), new \DateTime('30 mins ago', new \DateTimeZone('UTC')), new TransactionAmountVO(new Number('100')), $this->expenses, $this->account);
         $liquidation = new Liquidation($this->liquidationPersistence, $this->acquisitionPersistence, $this->movementPersistence, $this->stock, $this->stock->getPrice(), new \DateTime('20 mins ago', new \DateTimeZone('UTC')), new TransactionAmountVO(new Number('100')), $this->expenses, $this->account);
         $movement = $this->movementPersistence->getRepository()->findByIdOrThrowException($acquisition->getId(), $liquidation->getId());
@@ -133,7 +134,6 @@ class MovementRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testFindByAccountAndYear(): void
     {
-        self::$loadFixtures = true;
         $lastYear = (int) new \DateTime('2 years ago', new \DateTimeZone('UTC'))->format('Y');
         $movementCollection = $this->movementPersistence->getRepository()->findByAccountAndYear($this->account, $lastYear);
         $this->assertInstanceOf(MovementCollection::class, $movementCollection);
@@ -150,7 +150,6 @@ class MovementRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testFindByAccountStockAcquisitionDateAfter(): void
     {
-        self::$loadFixtures = true;
         $movementCollection = $this->movementPersistence->getRepository()->findByAccountStockAcquisitionDateAfter($this->account, $this->stock, new \DateTime('yesterday', new \DateTimeZone('UTC')));
         $this->assertInstanceOf(MovementCollection::class, $movementCollection);
         $this->assertSame(0, $movementCollection->count());
@@ -172,7 +171,6 @@ class MovementRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testRemoveDoesNotWriteToDatabase(): void
     {
-        self::$loadFixtures = true;
         $acquisition = new Acquisition($this->acquisitionPersistence, $this->liquidationPersistence, $this->movementPersistence, $this->stock, $this->stock->getPrice(), new \DateTime('30 mins ago', new \DateTimeZone('UTC')), new TransactionAmountVO(new Number('100')), $this->expenses, $this->account);
         $liquidation = new Liquidation($this->liquidationPersistence, $this->acquisitionPersistence, $this->movementPersistence, $this->stock, $this->stock->getPrice(), new \DateTime('20 mins ago', new \DateTimeZone('UTC')), new TransactionAmountVO(new Number('100')), $this->expenses, $this->account);
         $movement = $this->movementPersistence->getRepository()->findByIdOrThrowException($acquisition->getId(), $liquidation->getId());

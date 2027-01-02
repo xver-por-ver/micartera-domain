@@ -11,48 +11,51 @@ use Symfony\Component\Console\Input\StringInput;
 trait TestCaseTrait
 {
     protected static ManagerRegistry $registry;
-    protected static bool $loadFixtures = false;
+    protected static bool $fixturesInitialized = false;
 
     public static function _setUpBeforeClass(): void
     {
-        // (1) boot the Symfony kernel
-        self::bootKernel(['debug' => false]);
-        self::$registry = static::getContainer()->get('doctrine');
-        self::$loadFixtures = true;
-        self::loadFixtures();
+        static::bootKernel(['debug' => false]);
+        static::$registry = static::getContainer()->get('doctrine');
+
+        if (!static::$fixturesInitialized) {
+            static::loadFixtures();
+            static::$fixturesInitialized = true;
+        }
     }
 
     public function _setUp(): void
     {
-        self::loadFixtures();
+        static::bootKernel(['debug' => false]);
+        static::$registry = static::getContainer()->get('doctrine');
+        static::loadFixtures();
         $this->resetEntityManager();
     }
 
-    public static function runConsoleCommand(string $command): void
+    private static function runConsoleCommand(string $command): void
     {
-        $application = new Application(
-            static::createKernel(['debug' => false])
-        );
+        $kernel = static::$kernel;
+        if ($kernel === null) {
+            throw new \LogicException('The test kernel must be booted before running a console command.');
+        }
+
+        $application = new Application($kernel);
         $application->setAutoExit(false);
-        $command = sprintf('%s --quiet --env=test', $command);
-        $application->run(new StringInput($command));
+        $application->run(new StringInput(sprintf('%s --quiet --env=test', $command)));
     }
 
     private static function loadFixtures(): void
     {
-        if (self::$loadFixtures) {
-            self::runConsoleCommand('doctrine:fixtures:load');
-            self::$loadFixtures = false;
-        }
+        static::runConsoleCommand('doctrine:fixtures:load');
     }
 
     protected function resetEntityManager(): void
     {
-        self::$registry->resetManager();
+        static::$registry->resetManager();
     }
 
-    protected function detachEntity($entity): void
+    protected function detachEntity(object $entity): void
     {
-        self::$registry->getManager()->detach($entity);
+        static::$registry->getManager()->detach($entity);
     }
 }

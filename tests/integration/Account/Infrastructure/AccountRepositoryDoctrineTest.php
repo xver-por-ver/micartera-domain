@@ -11,14 +11,32 @@ use Xver\MiCartera\Domain\Account\Domain\Account;
 use Xver\MiCartera\Domain\Account\Infrastructure\Doctrine\AccountPersistence;
 use Xver\MiCartera\Domain\Account\Infrastructure\Doctrine\AccountRepository;
 use Xver\MiCartera\Domain\Currency\Domain\Currency;
+use Xver\MiCartera\Domain\Currency\Infrastructure\Doctrine\CurrencyPersistence;
 use Xver\MiCartera\Domain\Currency\Infrastructure\Doctrine\CurrencyRepository;
+use Xver\MiCartera\Domain\Exchange\Domain\Exchange;
+use Xver\MiCartera\Domain\Exchange\Infrastructure\Doctrine\ExchangePersistence;
+use Xver\MiCartera\Domain\Exchange\Infrastructure\Doctrine\ExchangeRepository;
 use Xver\MiCartera\Domain\Money\Domain\MoneyVO;
+use Xver\MiCartera\Domain\Number\Domain\NumberOperation;
 use Xver\MiCartera\Domain\Stock\Domain\Stock;
 use Xver\MiCartera\Domain\Stock\Domain\StockPriceVO;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\Accounting\Movement;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\Accounting\MovementCollection;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\Acquisition;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\AcquisitionCollection;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\Criteria\FiFoCriteria;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\Liquidation;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionAbstract;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionAmountActionableVO;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionAmountVO;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionExpenseVO;
+use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\StockPersistence;
+use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\StockRepository;
+use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Transaction\Accounting\MovementPersistence;
+use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Transaction\AcquisitionPersistence;
+use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Transaction\AcquisitionRepository;
+use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Transaction\LiquidationPersistence;
+use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Transaction\LiquidationRepository;
 use Xver\PhpAppCoreBundle\Entity\Domain\EntityNotFoundException;
 
 /**
@@ -29,13 +47,31 @@ use Xver\PhpAppCoreBundle\Entity\Domain\EntityNotFoundException;
 #[UsesClass(AccountPersistence::class)]
 #[UsesClass(Currency::class)]
 #[UsesClass(CurrencyRepository::class)]
+#[UsesClass(CurrencyPersistence::class)]
+#[UsesClass(Exchange::class)]
+#[UsesClass(ExchangePersistence::class)]
+#[UsesClass(ExchangeRepository::class)]
 #[UsesClass(MoneyVO::class)]
+#[UsesClass(NumberOperation::class)]
 #[UsesClass(Stock::class)]
 #[UsesClass(StockPriceVO::class)]
+#[UsesClass(Movement::class)]
+#[UsesClass(MovementCollection::class)]
 #[UsesClass(Acquisition::class)]
 #[UsesClass(AcquisitionCollection::class)]
+#[UsesClass(Liquidation::class)]
+#[UsesClass(TransactionAmountActionableVO::class)]
+#[UsesClass(TransactionAmountVO::class)]
+#[UsesClass(TransactionExpenseVO::class)]
 #[UsesClass(FiFoCriteria::class)]
 #[UsesClass(TransactionAbstract::class)]
+#[UsesClass(StockPersistence::class)]
+#[UsesClass(StockRepository::class)]
+#[UsesClass(MovementPersistence::class)]
+#[UsesClass(AcquisitionPersistence::class)]
+#[UsesClass(AcquisitionRepository::class)]
+#[UsesClass(LiquidationPersistence::class)]
+#[UsesClass(LiquidationRepository::class)]
 class AccountRepositoryDoctrineTest extends IntegrationTestCase
 {
     private AccountPersistence $accountPersistence;

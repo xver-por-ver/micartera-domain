@@ -9,23 +9,41 @@ use PHPUnit\Framework\Attributes\UsesClass;
 use Symfony\Component\Uid\Uuid;
 use Tests\integration\IntegrationTestCase;
 use Xver\MiCartera\Domain\Account\Domain\Account;
+use Xver\MiCartera\Domain\Account\Infrastructure\Doctrine\AccountPersistence;
 use Xver\MiCartera\Domain\Account\Infrastructure\Doctrine\AccountRepository;
 use Xver\MiCartera\Domain\Currency\Domain\Currency;
+use Xver\MiCartera\Domain\Currency\Infrastructure\Doctrine\CurrencyPersistence;
+use Xver\MiCartera\Domain\Currency\Infrastructure\Doctrine\CurrencyRepository;
 use Xver\MiCartera\Domain\Entity\Infrastructure\Doctrine\EntityPersistence;
+use Xver\MiCartera\Domain\Exchange\Domain\Exchange;
+use Xver\MiCartera\Domain\Exchange\Infrastructure\Doctrine\ExchangePersistence;
+use Xver\MiCartera\Domain\Exchange\Infrastructure\Doctrine\ExchangeRepository;
 use Xver\PhpAppCoreBundle\Entity\Domain\EntityNotFoundException;
 use Xver\MiCartera\Domain\Money\Domain\MoneyVO;
 use Xver\MiCartera\Domain\Number\Domain\Number;
 use Xver\MiCartera\Domain\Number\Domain\NumberOperation;
 use Xver\MiCartera\Domain\Stock\Domain\Dividend\CashDividend;
+use Xver\MiCartera\Domain\Stock\Domain\Dividend\CashDividendAmountException;
 use Xver\MiCartera\Domain\Stock\Domain\Dividend\CashDividendAmountVO;
+use Xver\MiCartera\Domain\Stock\Domain\Dividend\CashDividendCollection;
 use Xver\MiCartera\Domain\Stock\Domain\Dividend\CashDividendMoneyVO;
 use Xver\MiCartera\Domain\Stock\Domain\Dividend\CashDividendPerShareVO;
 use Xver\MiCartera\Domain\Stock\Domain\Stock;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\Accounting\Movement;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\Accounting\MovementCollection;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\Acquisition;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\AcquisitionCollection;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\Criteria\FiFoCriteria;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\Liquidation;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionAbstract;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionAmountActionableVO;
 use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionAmountVO;
+use Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionExpenseVO;
 use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Dividend\CashDividendPersistence;
 use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Dividend\CashDividendRepository;
+use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\StockPersistence;
 use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\StockRepository;
+use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Transaction\Accounting\MovementPersistence;
 use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Transaction\AcquisitionPersistence;
 use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Transaction\AcquisitionRepository;
 use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Transaction\LiquidationPersistence;
@@ -39,14 +57,15 @@ use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Transaction\LiquidationR
 #[CoversClass(LiquidationRepository::class)]
 #[UsesClass(Account::class)]
 #[UsesClass(AccountRepository::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Account\Infrastructure\Doctrine\AccountPersistence::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Currency\Infrastructure\Doctrine\CurrencyPersistence::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Currency\Infrastructure\Doctrine\CurrencyRepository::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Exchange\Domain\Exchange::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Exchange\Infrastructure\Doctrine\ExchangePersistence::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Exchange\Infrastructure\Doctrine\ExchangeRepository::class)]
+#[UsesClass(AccountPersistence::class)]
+#[UsesClass(CashDividendAmountException::class)]
+#[UsesClass(CurrencyPersistence::class)]
+#[UsesClass(CurrencyRepository::class)]
+#[UsesClass(Exchange::class)]
+#[UsesClass(ExchangePersistence::class)]
+#[UsesClass(ExchangeRepository::class)]
 #[UsesClass(CashDividendAmountVO::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Stock\Domain\Dividend\CashDividendCollection::class)]
+#[UsesClass(CashDividendCollection::class)]
 #[UsesClass(Currency::class)]
 #[UsesClass(EntityPersistence::class)]
 #[UsesClass(MoneyVO::class)]
@@ -55,20 +74,20 @@ use Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Transaction\LiquidationR
 #[UsesClass(CashDividend::class)]
 #[UsesClass(CashDividendMoneyVO::class)]
 #[UsesClass(CashDividendPerShareVO::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Stock\Domain\Transaction\Accounting\Movement::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Stock\Domain\Transaction\Acquisition::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Stock\Domain\Transaction\AcquisitionCollection::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Stock\Domain\Transaction\Criteria\FiFoCriteria::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Stock\Domain\Transaction\Liquidation::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionAbstract::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionAmountActionableVO::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Stock\Domain\Transaction\TransactionExpenseVO::class)]
+#[UsesClass(Movement::class)]
+#[UsesClass(Acquisition::class)]
+#[UsesClass(AcquisitionCollection::class)]
+#[UsesClass(FiFoCriteria::class)]
+#[UsesClass(Liquidation::class)]
+#[UsesClass(TransactionAbstract::class)]
+#[UsesClass(TransactionAmountActionableVO::class)]
+#[UsesClass(TransactionExpenseVO::class)]
 #[UsesClass(Stock::class)]
 #[UsesClass(TransactionAmountVO::class)]
 #[UsesClass(CashDividendPersistence::class)]
 #[UsesClass(StockRepository::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\StockPersistence::class)]
-#[UsesClass(\Xver\MiCartera\Domain\Stock\Infrastructure\Doctrine\Transaction\Accounting\MovementPersistence::class)]
+#[UsesClass(StockPersistence::class)]
+#[UsesClass(MovementPersistence::class)]
 #[UsesClass(AcquisitionPersistence::class)]
 #[UsesClass(LiquidationPersistence::class)]
 #[UsesClass(MovementCollection::class)]
@@ -94,7 +113,6 @@ class CashDividendRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testFindByIdOrThrowException(): void
     {
-        parent::$loadFixtures = true;
         $cashDividend = $this->createCashDividend(new \DateTime('yesterday', new \DateTimeZone('UTC')));
 
         $this->assertSame(
@@ -105,7 +123,6 @@ class CashDividendRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testDividendPerSharePersistsAndReloadsWithTenDecimalPlaces(): void
     {
-        parent::$loadFixtures = true;
         $cashDividend = $this->createCashDividend(
             new \DateTime('yesterday', new \DateTimeZone('UTC')),
             '0.1234567891'
@@ -127,7 +144,6 @@ class CashDividendRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testAssertNoCashDividendOnDateTime(): void
     {
-        parent::$loadFixtures = true;
         $date = new \DateTime('yesterday', new \DateTimeZone('UTC'));
         $repository = $this->cashDividentPersistence->getRepository();
 
@@ -141,7 +157,6 @@ class CashDividendRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testFindByAccountStockAtOrAfterReturnsMatchingDividendsInDateOrder(): void
     {
-        parent::$loadFixtures = true;
         $firstDate = new \DateTime('yesterday', new \DateTimeZone('UTC'));
         $secondDate = clone $firstDate;
         $secondDate->modify('+1 hour');
@@ -160,7 +175,6 @@ class CashDividendRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testFindByAccountReturnsAllAccountDividendsInReverseDateOrder(): void
     {
-        parent::$loadFixtures = true;
         $date = new \DateTime('yesterday', new \DateTimeZone('UTC'));
         $laterDate = clone $date;
         $laterDate->modify('+1 hour');
@@ -175,7 +189,6 @@ class CashDividendRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testFindByAccountStockReturnsAllMatchingDividendsInReverseDateOrder(): void
     {
-        parent::$loadFixtures = true;
         $firstDate = new \DateTime('yesterday', new \DateTimeZone('UTC'));
         $secondDate = clone $firstDate;
         $secondDate->modify('+1 hour');
@@ -190,7 +203,6 @@ class CashDividendRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testfindById(): void
     {
-        parent::$loadFixtures = true;
         $cashDividend = new CashDividend(
             $this->cashDividentPersistence,
             $this->acquisitionPersistence,

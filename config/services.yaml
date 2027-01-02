@@ -26,6 +26,10 @@ services:
 
 when@test:
     services:
+        _defaults:
+            autowire: true
+            autoconfigure: true
+
         Tests\DataFixtures\:
             resource: '../tests/DataFixtures/'
             arguments:

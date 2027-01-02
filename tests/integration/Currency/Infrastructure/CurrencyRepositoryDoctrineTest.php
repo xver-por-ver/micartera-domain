@@ -92,7 +92,6 @@ class CurrencyRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testCurrencyIsPersisted(): void
     {
-        parent::$loadFixtures = true;
         $currency = new Currency($this->currencyPersistence, 'GBP', '£', 2);
         $this->currencyPersistence->persist($currency);
         parent::detachEntity($currency);

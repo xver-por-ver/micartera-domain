@@ -107,7 +107,6 @@ class CashDividendCreateCommandTest extends IntegrationTestCase
 {
     public function testCreatesCashDividendUsingHoldingAtOperationDateAndDefaultsExpensesToZero(): void
     {
-        self::$loadFixtures = true;
         $cashDividend = $this->createCommand()->invoke('CABK', $this->dateAtSecond(0), new \Xver\MiCartera\Domain\Number\Domain\Number('0.25'), 'test@example.com');
 
         $this->assertInstanceOf(CashDividend::class, $cashDividend);
@@ -126,7 +125,6 @@ class CashDividendCreateCommandTest extends IntegrationTestCase
 
     public function testUpdatesDividendPerShareAndExpensesAndRecalculatesGrossPayment(): void
     {
-        self::$loadFixtures = true;
         $cashDividend = $this->createCommand()->invoke('CABK', $this->dateAtSecond(0), new \Xver\MiCartera\Domain\Number\Domain\Number('0.25'), 'test@example.com');
 
         $updated = new CashDividendUpdateCommand(new CashDividendPersistence(self::$registry))
@@ -139,7 +137,6 @@ class CashDividendCreateCommandTest extends IntegrationTestCase
 
     public function testDeletesCashDividendById(): void
     {
-        self::$loadFixtures = true;
         $cashDividend = $this->createCommand()->invoke('CABK', $this->dateAtSecond(0), new \Xver\MiCartera\Domain\Number\Domain\Number('0.25'), 'test@example.com');
 
         new CashDividendDeleteCommand(new CashDividendPersistence(self::$registry))
@@ -150,7 +147,6 @@ class CashDividendCreateCommandTest extends IntegrationTestCase
 
     public function testRecordsExpensesSeparatelyFromGrossDividendPayment(): void
     {
-        self::$loadFixtures = true;
         $cashDividend = $this->createCommand()->invoke('CABK', $this->dateAtSecond(0), new \Xver\MiCartera\Domain\Number\Domain\Number('0.25'), 'test@example.com', new \Xver\MiCartera\Domain\Number\Domain\Number('1.50'));
 
         $this->assertSame('50', $cashDividend->getTotalDividendPayment()->getValue());
@@ -159,7 +155,6 @@ class CashDividendCreateCommandTest extends IntegrationTestCase
 
     public function testRejectsDuplicateCashDividendForSameAccountStockAndDateTime(): void
     {
-        self::$loadFixtures = true;
         $date = $this->dateAtSecond(0);
         $this->createCommand()->invoke('CABK', $date, new \Xver\MiCartera\Domain\Number\Domain\Number('0.25'), 'test@example.com');
 
@@ -169,7 +164,6 @@ class CashDividendCreateCommandTest extends IntegrationTestCase
 
     public function testDividendPerShareCanExceedAccountCurrencyPrecision(): void
     {
-        self::$loadFixtures = true;
         $cashDividend = $this->createCommand()->invoke('CABK', $this->dateAtSecond(0), new \Xver\MiCartera\Domain\Number\Domain\Number('0.001'), 'test@example.com');
 
         $this->assertSame('0.001', $cashDividend->getDividendPerShare()->getValue());
@@ -177,7 +171,6 @@ class CashDividendCreateCommandTest extends IntegrationTestCase
 
     public function testRejectsCashDividendWhenNoHoldingOnOperationDateDespiteLaterHolding(): void
     {
-        self::$loadFixtures = true;
         $this->expectException(CashDividendAmountException::class);
 
         $date = new \DateTime('first day of january last year', new \DateTimeZone('UTC'));
@@ -186,7 +179,6 @@ class CashDividendCreateCommandTest extends IntegrationTestCase
 
     public function testAcquisitionChangesRecalculateAffectedDividendSharesAndGrossPayment(): void
     {
-        self::$loadFixtures = true;
         $cashDividend = $this->createCommand()->invoke('CABK', $this->dateAtSecond(5), new \Xver\MiCartera\Domain\Number\Domain\Number('0.25'), 'test@example.com');
         $this->assertNotNull(new CashDividendPersistence(self::$registry)->getRepository()->findById($cashDividend->getId()));
         $this->assertCount(1, new CashDividendPersistence(self::$registry)->getRepository()->findByAccountStockAtOrAfter($cashDividend->getAccount(), $cashDividend->getStock(), $this->dateAtSecond(2)));
@@ -207,7 +199,6 @@ class CashDividendCreateCommandTest extends IntegrationTestCase
 
     public function testLiquidationThatRemovesEntirePositionDeletesAffectedDividend(): void
     {
-        self::$loadFixtures = true;
         $cashDividend = $this->createCommand()->invoke('CABK', $this->dateAtSecond(5), new \Xver\MiCartera\Domain\Number\Domain\Number('0.25'), 'test@example.com');
 
         $this->createLiquidationCommand()->invoke(
@@ -224,7 +215,6 @@ class CashDividendCreateCommandTest extends IntegrationTestCase
 
     public function testDeletingAcquisitionRemovesCashDividendBeforeLaterReplacement(): void
     {
-        self::$loadFixtures = true;
         $date = $this->dateAtSecond(0);
         $acquisition = $this->createAcquisitionCommand()->invoke(
             'SAN',
@@ -254,7 +244,6 @@ class CashDividendCreateCommandTest extends IntegrationTestCase
 
     public function testDeletingAcquisitionThatLeavesNoHoldingDeletesAffectedDividend(): void
     {
-        self::$loadFixtures = true;
         $acquisition = $this->createAcquisitionCommand()->invoke(
             'SAN',
             $this->dateAtSecond(0),

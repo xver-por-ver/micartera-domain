@@ -144,7 +144,6 @@ class AcquisitionRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testfindById(): void
     {
-        parent::$loadFixtures = true;
         $transaction = new Acquisition(
             $this->acquisitionPersistence,
             $this->liquidationPersistence,
@@ -169,7 +168,6 @@ class AcquisitionRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testfindByIdOrThrowException(): void
     {
-        parent::$loadFixtures = true;
         $transaction = new Acquisition(
             $this->acquisitionPersistence,
             $this->liquidationPersistence,
@@ -201,7 +199,6 @@ class AcquisitionRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testFindByStock(): void
     {
-        parent::$loadFixtures = true;
         $transactionsCollection = $this->acquisitionPersistence->getRepository()->findByStock($this->stock2, 20, 0);
         $this->assertInstanceOf(AcquisitionCollection::class, $transactionsCollection);
         $this->assertSame(0, $transactionsCollection->count());
@@ -248,7 +245,6 @@ class AcquisitionRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testMultipleWithSameAccountStockAndDateTimeThrowsException(): void
     {
-        parent::$loadFixtures = true;
         $date = new \DateTime('5 hours ago', new \DateTimeZone('UTC'));
         new Acquisition(
             $this->acquisitionPersistence,
@@ -278,7 +274,6 @@ class AcquisitionRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testRemovalWhenNotFullAmountOutstandingThrowsException(): void
     {
-        parent::$loadFixtures = true;
         $transaction = new Acquisition(
             $this->acquisitionPersistence,
             $this->liquidationPersistence,
@@ -308,7 +303,6 @@ class AcquisitionRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testFindByAccountWithActionableAmount(): void
     {
-        parent::$loadFixtures = true;
         $transaction1 = new Acquisition(
             $this->acquisitionPersistence,
             $this->liquidationPersistence,

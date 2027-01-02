@@ -143,7 +143,6 @@ class StockRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testFindByCurrency(): void
     {
-        parent::$loadFixtures = true;
         $expected = [
             new Stock($this->stockPersistence, 'EFGH', 'EFGGH Name', new StockPriceVO(new Number('4.2300'), $this->currencyDollar), $this->exchange),
             new Stock($this->stockPersistence, 'IJKL', 'IJKL Name', new StockPriceVO(new Number('5.2300'), $this->currencyDollar), $this->exchange),
@@ -186,7 +185,6 @@ class StockRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testCountByCurrency(): void
     {
-        parent::$loadFixtures = true;
         $expected = [
             new Stock($this->stockPersistence, 'EFGH', 'EFGGH Name', new StockPriceVO(new Number('4.2300'), $this->currencyDollar), $this->exchange),
             new Stock($this->stockPersistence, 'IJKL', 'IJKL Name', new StockPriceVO(new Number('5.2300'), $this->currencyDollar), $this->exchange),

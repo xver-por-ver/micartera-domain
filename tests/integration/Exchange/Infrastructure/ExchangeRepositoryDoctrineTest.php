@@ -94,7 +94,6 @@ class ExchangeRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testExchangeIsPersisted(): void
     {
-        parent::$loadFixtures = true;
         $exchange = new Exchange($this->exchangePersistence, 'CODE', 'NAME');
         $this->exchangePersistence->persist($exchange);
         parent::detachEntity($exchange);

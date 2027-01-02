@@ -141,7 +141,6 @@ class FifoCriteriaTest extends IntegrationTestCase
 
     public function testNotEnoughAcquistionAmountOutstandingAfterRearrangementThrowsException(): void
     {
-        parent::$loadFixtures = true;
         new Liquidation(
             $this->liquidationPersistence,
             $this->acquisitionPersistence,
@@ -170,7 +169,6 @@ class FifoCriteriaTest extends IntegrationTestCase
 
     public function testFifo(): void
     {
-        parent::$loadFixtures = true;
 
         /** @var Acquisition[] */
         $acquisitions = [];

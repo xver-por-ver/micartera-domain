@@ -132,7 +132,6 @@ class LiquidationRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testfindById(): void
     {
-        parent::$loadFixtures = true;
         $transaction = new Liquidation(
             $this->liquidationPersistence,
             $this->acquisitionPersistence,
@@ -153,7 +152,6 @@ class LiquidationRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testFindByIdOrThrowException(): void
     {
-        parent::$loadFixtures = true;
         $transaction = new Liquidation(
             $this->liquidationPersistence,
             $this->acquisitionPersistence,
@@ -185,7 +183,6 @@ class LiquidationRepositoryDoctrineTest extends IntegrationTestCase
 
     public function testFindByStock(): void
     {
-        parent::$loadFixtures = true;
         $transactionsCollection = $this->liquidationPersistence->getRepository()->findByStock($this->stock2, 20, 0);
         $this->assertInstanceOf(LiquidationCollection::class, $transactionsCollection);
         $this->assertSame(0, $transactionsCollection->count());

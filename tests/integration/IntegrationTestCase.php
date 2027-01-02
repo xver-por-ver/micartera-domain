@@ -18,7 +18,7 @@ class IntegrationTestCase extends KernelTestCase
 
     public static function setUpBeforeClass(): void
     {
-        self::_setUpBeforeClass();
+        static::_setUpBeforeClass();
     }
 
     public function setUp(): void

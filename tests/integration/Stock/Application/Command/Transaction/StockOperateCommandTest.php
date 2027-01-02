@@ -89,7 +89,6 @@ class StockOperateCommandTest extends IntegrationTestCase
 {
     public function testPurchaseCommandSucceeds(): void
     {
-        self::$loadFixtures = true;
         $command = new AcquisitionCreateCommand(new AcquisitionPersistence(self::$registry), new LiquidationPersistence(self::$registry), new MovementPersistence(self::$registry), new AccountPersistence(self::$registry), new StockPersistence(self::$registry));
         $acquisition = $command->invoke(
             'CABK',

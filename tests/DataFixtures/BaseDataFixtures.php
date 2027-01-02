@@ -64,6 +64,7 @@ class BaseDataFixtures extends Fixture
         $liquidationPersistence = new LiquidationPersistence($this->registry);
         $movementPersistence = new MovementPersistence($this->registry);
         $dateAcquisition = new \DateTime('first day of previous month', new \DateTimeZone('UTC'));
+        $dateAcquisition->setTime(0, 0, 0);
         $dateLiquidation = (clone $dateAcquisition)->add(new \DateInterval('PT1S'));
         new Acquisition(
             $acquisitionPersistence,
